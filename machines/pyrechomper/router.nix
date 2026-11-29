@@ -42,6 +42,7 @@ let nics = rec {
       gree-ac-4 = "10.77.104.35";
       reolink-catcam-living-room = "10.77.104.39";
       reolink-catcam-kitchen = "10.77.104.24";
+      reolink-catcam-study = "10.77.104.20";
     };
 
     # Script that reads Kea DHCP leases and adds PTR records to
@@ -523,6 +524,12 @@ in {
               hw-address = "08:9b:27:a7:6e:94";
               ip-address = ips.reolink-catcam-kitchen;
               hostname = "reolink-catcam-kitchen";
+            }
+
+            {
+              hw-address = "08:9b:27:a7:5f:30";
+              ip-address = ips.reolink-catcam-study;
+              hostname = "reolink-catcam-study";
             }
           ];
         }
