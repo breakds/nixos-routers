@@ -32,6 +32,7 @@ let nics = rec {
       solar-pi = "10.77.1.52";
       shelly-office-light = "10.77.1.44";
       bambu-x1c = "10.77.1.66";
+      bassinet = "10.77.1.89";
       aqara-g5-porch = "10.77.104.27";
       aqara-g5-deck = "10.77.104.29";
       ratgdo = "10.77.104.38";
@@ -432,6 +433,12 @@ in {
               hw-address = "9c:b8:b4:69:dd:70";
               ip-address = ips.bambu-x1c;
               hostname = "bambu-x1c";
+            }
+
+            {
+              hw-address = "84:a9:3e:03:d7:36";
+              ip-address = ips.bassinet;
+              hostname = "bassinet";
             }
           ];
         }
