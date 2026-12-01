@@ -59,6 +59,25 @@
       pulse.enable = true;
     };
 
+    # Ignore a short power press at the greeter, on the desktop, and on a TTY.
+    programs.dconf.profiles = let
+      powerButton = {
+        settings."org/gnome/settings-daemon/plugins/power".power-button-action = "nothing";
+        lockAll = true;
+      };
+    in {
+      gdm.databases = [ powerButton ];
+      user.databases = [ powerButton ];
+    };
+    services.logind.settings.Login.HandlePowerKey = "ignore";
+
+    systemd.sleep.settings.Sleep = {
+      AllowSuspend = false;
+      AllowHibernation = false;
+      AllowHybridSleep = false;
+      AllowSuspendThenHibernate = false;
+    };
+
     # Router specific
 
     # The service irqbalance is useful as it assigns certain IRQ calls to

@@ -680,8 +680,8 @@ in {
   # Avahi for local Multicast DNS
   services.avahi = {
     enable = true;
-    reflector = true;
-    allowInterfaces = [
+    settings.reflector.enable-reflector = true;
+    settings.server.allow-interfaces = [
       vlans.home
       vlans.iot
     ];

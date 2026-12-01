@@ -4,8 +4,6 @@
 { config, lib, pkgs, ... }:
 
 {
-  imports = [ ./security-patches.nix ];
-
   time.timeZone = lib.mkDefault "America/Los_Angeles";
 
   # Enable to use non-free packages such as nvidia drivers
@@ -80,7 +78,7 @@
     git
 
     # Modern CLI utilities
-    xh fd ripgrep silver-searcher bat
+    xh fd ripgrep bat
     lsd duf dust btop
   ];
 
