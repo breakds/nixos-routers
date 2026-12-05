@@ -2,6 +2,7 @@
   imports = [
     ./hardware-configuration.nix
     ./router.nix
+    ./router-rollback.nix
     ./power-cycle.nix
     ../../base
     ../../base/tailscale.nix

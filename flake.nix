@@ -6,6 +6,10 @@
   };
 
   outputs = { self, nixpkgs, ... }@inputs: {
+    checks.x86_64-linux.router-rollback = import ./tests/router-rollback.nix {
+      pkgs = nixpkgs.legacyPackages.x86_64-linux;
+    };
+
     nixosConfigurations = {
       # The router pyrechomper is a topton mini PC with Intel N5105
       # quad cores.
