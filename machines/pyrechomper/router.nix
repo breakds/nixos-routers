@@ -34,6 +34,7 @@ let nics = rec {
       bambu-x1c = "10.77.1.66";
       bassinet = "10.77.1.89";
       aqara-g5-porch = "10.77.104.27";
+      shelly-router-plug = "10.77.104.28";
       aqara-g5-deck = "10.77.104.29";
       ratgdo = "10.77.104.38";
       gree-ac-1 = "10.77.104.32";
@@ -476,6 +477,12 @@ in {
               hw-address = "18:c2:3c:5a:9a:99";
               ip-address = ips.aqara-g5-porch;
               hostname = "aqara-g5-porch";
+            }
+
+            {
+              hw-address = "e8:f6:0a:7d:e9:4c";
+              ip-address = ips.shelly-router-plug;
+              hostname = "shelly-router-plug";
             }
 
             {
