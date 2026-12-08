@@ -67,3 +67,13 @@ not prove S5 wake works on this kernel. Do not run that test unattended.
 The extra shutdowns and recoveries also confound the original December
 predictions. Record whether recovery involved removing AC power before
 drawing conclusions about the 49.7-day counter.
+
+### T124: Scheduled AC cut with a Shelly Plug US Gen4
+
+On the 1st and 15th, Pacific time, the intended sequence is a clean
+shutdown at 04:00, an AC cut at 04:01, and AC restored at 04:03.
+The shutdown timer targets poweroff directly and does not arm an RTC
+wake. The Shelly schedules the cut locally and runs Auto ON for 120 s.
+It must supply the router brick, and the board must boot on AC return.
+Break verified the plug timer on December 8. A supervised router cycle
+and evidence that a full AC cut clears the counter are still pending.
