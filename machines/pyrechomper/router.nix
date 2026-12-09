@@ -33,6 +33,7 @@ let nics = rec {
       shelly-office-light = "10.77.1.44";
       bambu-x1c = "10.77.1.66";
       bassinet = "10.77.1.89";
+      catapult = "10.77.1.106";
       aqara-g5-porch = "10.77.104.27";
       shelly-plug-network = "10.77.104.28";
       aqara-g5-deck = "10.77.104.29";
@@ -442,6 +443,12 @@ in {
               hw-address = "84:a9:3e:03:d7:36";
               ip-address = ips.bassinet;
               hostname = "bassinet";
+            }
+
+            {
+              hw-address = "88:ae:dd:01:fe:77";  # enp88s0
+              ip-address = ips.catapult;
+              hostname = "catapult";
             }
           ];
         }
