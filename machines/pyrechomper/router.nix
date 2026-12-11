@@ -398,6 +398,9 @@ in {
             { hw-address = "04:cf:4b:21:68:6c"; # wifi
               ip-address = "10.77.1.187";
               hostname = "hand"; }
+            { hw-address = "64:4b:f0:12:d5:64";  # claw Ethernet (enp6s0)
+              ip-address = "10.77.1.47";
+              hostname = "claw"; }
 
             { hw-address = "a0:36:bc:bb:4f:8e";
               ip-address = "10.77.1.185";
