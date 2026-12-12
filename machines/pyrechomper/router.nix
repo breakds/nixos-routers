@@ -402,6 +402,10 @@ in {
               ip-address = "10.77.1.47";
               hostname = "claw"; }
 
+            { hw-address = "d0:11:e5:be:53:87";  # honeycrisp Ethernet
+              ip-address = "10.77.1.61";
+              hostname = "honeycrisp"; }
+
             { hw-address = "a0:36:bc:bb:4f:8e";
               ip-address = "10.77.1.185";
               hostname = "malenia"; }
