@@ -24,6 +24,7 @@ let nics = rec {
 
     ips = {
       octavian-10g = "10.77.1.131";
+      malenia = "10.77.1.185";
       radahn = "10.77.1.35";  # The upper ethernet port
       cradle = "10.77.1.136";
       brock = "10.77.1.45"; # The bottom-right port
@@ -256,6 +257,7 @@ in {
           "\"home.breakds.net. 3600 IN A ${ips.octavian-10g}\""
           "\"floral.breakds.net. 3600 IN A ${ips.octavian-10g}\""
           "\"files-admin.breakds.net. 3600 IN A ${ips.octavian-10g}\""
+          "\"scenes.breakds.net. 3600 IN A ${ips.malenia}\""
         ];
       };
 
@@ -408,7 +410,7 @@ in {
               hostname = "honeycrisp"; }
 
             { hw-address = "a0:36:bc:bb:4f:8e";
-              ip-address = "10.77.1.185";
+              ip-address = ips.malenia;
               hostname = "malenia"; }
 
             {
