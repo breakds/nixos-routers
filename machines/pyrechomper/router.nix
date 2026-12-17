@@ -293,8 +293,8 @@ in {
   };
 
   # AdGuard Home: DNS-level ad/tracker blocking in front of unbound.
-  # Clients query AdGuard Home on port 53; non-blocked queries are
-  # forwarded to unbound on localhost:5335 for recursive resolution.
+  # Clients query AdGuard Home on port 53. The default upstream is
+  # Unbound. Only two AMAC file hosts use a separate address check.
   services.adguardhome = {
     enable = true;
     # Allow managing blocklists and settings via the web UI.
@@ -304,7 +304,15 @@ in {
       dns = {
         bind_hosts = [ "10.77.1.1" "10.77.104.1" ];
         port = 53;
-        upstream_dns = [ "127.0.0.1:5335" ];
+        upstream_dns = [
+          "127.0.0.1:5335"
+          "[/s-amac.ataschool.cn/o-file.ataschool.cn/]tcp://127.0.0.1:5336"
+          # A domain rule includes descendants. Keep them on Unbound.
+          "[/*.s-amac.ataschool.cn/*.o-file.ataschool.cn/]#"
+        ];
+        fallback_dns = [
+          "[/s-amac.ataschool.cn/o-file.ataschool.cn/]127.0.0.1:5335"
+        ];
         bootstrap_dns = [ "8.8.8.8" "1.1.1.1" ];
       };
       clients.runtime_sources = {
@@ -312,6 +320,28 @@ in {
         arp = true;
         hosts = true;
       };
+    };
+  };
+
+  # Independent of AdGuard startup so a failure never blocks home DNS.
+  systemd.services.amac-dns = {
+    description = "Check AMAC file servers on DNS cache misses";
+    wantedBy = [ "multi-user.target" ];
+    serviceConfig = {
+      ExecStart = "${pkgs.callPackage ./amac { }}/bin/amac-dns";
+      DynamicUser = true;
+      NoNewPrivileges = true;
+      ProtectSystem = "strict";
+      ProtectHome = true;
+      PrivateTmp = true;
+      PrivateDevices = true;
+      RestrictAddressFamilies = [ "AF_INET" "AF_UNIX" ];
+      MemoryMax = "64M";
+      TasksMax = 48;
+      WatchdogSec = "3s";
+      WatchdogSignal = "SIGKILL";
+      Restart = "on-failure";
+      RestartSec = "300ms";
     };
   };
 
