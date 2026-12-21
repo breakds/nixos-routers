@@ -434,6 +434,9 @@ in {
             { hw-address = "64:4b:f0:12:d5:64";  # claw Ethernet (enp6s0)
               ip-address = "10.77.1.47";
               hostname = "claw"; }
+            { hw-address = "bc:f1:71:a4:12:6c";  # grapple Wi-Fi
+              ip-address = "10.77.1.28";
+              hostname = "grapple"; }
 
             { hw-address = "d0:11:e5:be:53:87";  # honeycrisp Ethernet
               ip-address = "10.77.1.61";
