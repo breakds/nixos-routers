@@ -303,6 +303,9 @@ in {
       http.address = "10.77.1.1:3000";
       dns = {
         bind_hosts = [ "10.77.1.1" "10.77.104.1" ];
+        # Give each IPv4 client its own budget for DNS bursts during call setup.
+        ratelimit = 100;
+        ratelimit_subnet_len_ipv4 = 32;
         port = 53;
         upstream_dns = [
           "127.0.0.1:5335"
